@@ -1,0 +1,204 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cinzel), ui-serif, Georgia, serif;
+
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-border: var(--ink-border);
+  --color-ink-raised: var(--ink-raised);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  /* Midnight executive + metallic yantra gold + soft ivory */
+  --background: #fbf5e9;
+  --foreground: #402d27;
+  --card: #fffaf1;
+  --card-foreground: #402d27;
+  --popover: #fffaf1;
+  --popover-foreground: #402d27;
+  --primary: #211b10;
+  --primary-foreground: #fffaf1;
+  --secondary: #f4e8d1;
+  --secondary-foreground: #402d27;
+  --muted: #f4e8d1;
+  --muted-foreground: #806554;
+  --accent: #d39b30;
+  --accent-foreground: #402d27;
+  --destructive: #b91c1c;
+  --border: #ead8b8;
+  --input: #e6d3ad;
+  --ring: #d39b30;
+  --radius: 0.625rem;
+
+  --gold: #d7a529;
+  --gold-deep: #a87316;
+  --ink: #15130f;
+  --ink-raised: #242018;
+  --ink-foreground: #fff6e8;
+  --ink-muted: #e2c29a;
+  --ink-border: #40361f;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    background-color: var(--background);
+  }
+  ::selection { background: #d39b30; color: #17150f; }
+}
+
+@layer utilities {
+  .blueprint-grid {
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--gold) 9%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--gold) 9%, transparent) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .blueprint-grid-light {
+    background-image: radial-gradient(color-mix(in srgb, var(--gold) 20%, transparent) 1.3px, transparent 1.3px);
+    background-size: 26px 26px;
+  }
+  .text-gold-sheen {
+    background: linear-gradient(100deg, #c59b27 0%, #e6c35c 45%, #d4af37 70%, #c59b27 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .gold-glow {
+    filter: drop-shadow(0 0 24px color-mix(in srgb, var(--gold) 45%, transparent));
+  }
+}
+
+@keyframes slow-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-slow-spin {
+  animation: slow-spin 140s linear infinite;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-rise {
+  animation: rise-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Warm heritage palette and editorial typography from the design reference. */
+header.sticky { background: #fbf5e9ef; color: #402d27; border-color: #ead8b8; }
+header.sticky::before { content: 'Vastu Shastra for business · Zero demolition · Pan-India & international consultations'; display: block; padding: 5px 12px; background: #17150f; color: #e2c98e; text-align: center; font-size: 11px; letter-spacing: .025em; }
+header.sticky nav a { color: #563d32; }
+header.sticky nav a:hover { color: #a87316; }
+header.sticky nav > a[href="#contact"] { background: #211b10; color: #fff6e8; border-radius: 999px; box-shadow: 0 4px 12px #17150f22; }
+header.sticky button { color: #211b10; border-color: #d39b30; }
+main > section:first-child { background-color: #fbf5e9; color: #402d27; }
+main > section:first-child > div.relative { color: #402d27; }
+main > section:first-child .text-ink-foreground { color: #402d27; }
+main > section:first-child h1 { font-family: var(--font-cinzel), Georgia, serif; font-weight: 500; color: #211b10; letter-spacing: -0.035em; }
+main > section:first-child p { color: #806554; }
+main > section:first-child .bg-ink { background: #fffaf1; }
+main > section:first-child .text-ink-muted { color: #806554; }
+main > section:first-child .bg-ink-raised { background: #fbf5e9; }
+main > section:first-child .text-gold-sheen { color: #a87316; background: none; -webkit-text-fill-color: currentColor; }
+.hero-showcase .hero-mandala {
+  background-color: #17150f;
+  background-image:
+    radial-gradient(circle at center, transparent 42%, #d39b3040 42.3%, transparent 43%),
+    repeating-conic-gradient(from 0deg, #d39b303b 0deg 1deg, transparent 1deg 5deg),
+    repeating-radial-gradient(circle at center, transparent 0 12px, #d39b3033 13px 14px, transparent 15px 25px);
+  border: 8px double #d7a529;
+  box-shadow: inset 0 0 0 9px #17150f, inset 0 0 0 12px #d7a52977, 0 16px 35px #17150f29;
+}
+.hero-showcase .hero-photo { box-shadow: 0 15px 35px #17150f33; }
+.hero-showcase .hero-photo img { filter: none; }
+main > section:not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)) h2,
+main > section:nth-child(2) h2,
+main > section:nth-child(4) h2 { font-family: var(--font-cinzel), Georgia, serif; font-weight: 500; color: #211b10; letter-spacing: -0.02em; }
+main > section:nth-child(3) h2 { font-family: var(--font-cinzel), Georgia, serif; font-weight: 500; }
+main > section:nth-child(2) { background: #f4e8d1; }
+main > section:nth-child(2) .blueprint-grid-light { opacity: .42; }
+main > section:nth-child(2) li { border-radius: 16px; border-color: #ead8b8; background: #fffaf1; }
+main > section:nth-child(3) { background: #17150f; }
+main > section:nth-child(3) li > div { border-radius: 16px; background: #242018; border-color: #40361f; }
+main > section:nth-child(4) { background: #fbf5e9; }
+main > section:nth-child(4) table { border-radius: 16px; overflow: hidden; }
+main > section:nth-child(5) { background: #f4e8d1; }
+main > section:nth-child(6) { background: #f4e8d1; color: #402d27; }
+main > section:nth-child(6) .blueprint-grid { opacity: .10; }
+main > section:nth-child(6) .bg-ink-raised { background: #211b10; }
+main > section:nth-child(6) .text-ink-muted { color: #806554; }
+main > section:nth-child(6) li { background: #fffaf1; color: #402d27; border-color: #ead8b8; }
+main > section:nth-child(6) h2 { color: #211b10; }
+main > section:nth-child(6) p { color: #806554; }
+main > section:nth-child(7) { background: #f4e8d1; }
+main > section:nth-child(7) aside { background: #17150f; }
+main > section:nth-child(7) > div > div > form { background: #fffaf1; border-radius: 16px; }
+main > section:nth-child(7) input, main > section:nth-child(7) textarea { background: #fbf5e9; }
+footer { background: #17150f; }
+
+@media (max-width: 767px) {
+  main > section:first-child h1 { font-size: clamp(2.75rem, 12vw, 4rem); }
+  .hero-showcase .hero-art { max-width: 480px; }
+  .hero-showcase .hero-mandala { border-width: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-slow-spin,
+  .animate-rise {
+    animation: none;
+  }
+}
