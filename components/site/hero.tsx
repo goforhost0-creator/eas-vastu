@@ -12,7 +12,7 @@ export function Hero() {
             <Sparkles className="size-4 text-gold-deep" aria-hidden="true" />
             Commercial &amp; Industrial Vastu Consultancy
           </span>
-          <h1 className="max-w-[670px] font-serif text-[clamp(3.5rem,7.4vw,6.1rem)] font-medium leading-[1.02] tracking-[-.045em] text-primary">
+          <h1 className="max-w-[670px] font-serif text-[clamp(2.9rem,5.4vw,4.8rem)] font-medium leading-[1.03] tracking-[-.035em] text-primary">
             Ancient Vastu<br />wisdom for<br /><em className="font-normal text-gold-deep">prosperous</em><br />businesses.
           </h1>
           <p className="mt-7 max-w-[660px] text-base leading-[1.75] text-muted-foreground sm:text-lg">
@@ -36,10 +36,10 @@ export function Hero() {
           </dl>
         </div>
 
-        <div className="hero-art relative mx-auto aspect-square w-full max-w-[650px]">
+        <div className="hero-art relative mx-auto aspect-square w-full max-w-[540px]">
           <div className="hero-mandala absolute inset-[2%] rounded-full" aria-hidden="true" />
-          <div className="hero-photo absolute inset-[7%] flex items-center justify-center">
-            <Image src="/images/eas-vastu-logo-transparent.png" alt="Energy Aacharyaa Shilpa Vastu compass logo" fill priority sizes="(min-width: 1024px) 560px, 90vw" className="object-contain drop-shadow-[0_8px_16px_rgba(211,155,48,.22)]" />
+          <div className="hero-photo absolute inset-[16%_23%] flex items-center justify-center overflow-hidden rounded-[46%_46%_0_0] border-[5px] border-gold-deep bg-[#681918]">
+            <Image src="/images/eas-mark.png" alt="Vastu compass yantra showing the four cardinal directions" fill priority sizes="(min-width: 1024px) 300px, 60vw" className="object-contain p-5" />
           </div>
           <div className="hero-caption absolute bottom-[6%] left-[2%] rounded-xl border border-gold/50 bg-card px-5 py-3 shadow-lg">
             <p className="font-serif text-base font-semibold text-primary">Pancha Bhoota</p>

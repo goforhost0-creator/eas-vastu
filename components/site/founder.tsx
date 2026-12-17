@@ -19,33 +19,33 @@ const expertise = [
 
 export function Founder() {
   return (
-    <section id="about" className="relative overflow-hidden bg-ink text-ink-foreground">
+    <section id="about" className="founder-section relative overflow-hidden">
       <div className="blueprint-grid absolute inset-0" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 md:py-28 lg:grid-cols-2">
-        <div className="relative mx-auto flex aspect-square w-full max-w-md items-center justify-center rounded-2xl border border-gold/25 bg-ink-raised">
-          <div className="absolute inset-8 rounded-full border border-gold/20" aria-hidden="true" />
-          <div className="absolute inset-16 rounded-full border border-dashed border-gold/20" aria-hidden="true" />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 md:py-28 lg:grid-cols-[.9fr_1.1fr]">
+        <div className="founder-art relative mx-auto flex aspect-[.78] w-full max-w-md items-center justify-center">
+          <div className="founder-yantra absolute inset-0" aria-hidden="true" />
           <Image
-            src="/images/eas-vastu-logo-transparent.png"
-            alt="Energy Aacharyaa Shilpa Vastu compass logo"
+            src="/images/eas-mark.png"
+            alt="Vastu compass yantra showing the four cardinal directions"
             width={512}
             height={512}
-            className="gold-glow relative w-3/4"
+            className="relative z-10 w-[58%] drop-shadow-xl"
           />
-          <div className="absolute -bottom-5 left-1/2 w-max -translate-x-1/2 rounded-lg border border-gold/40 bg-ink px-6 py-3 text-center">
-            <p className="font-serif text-lg font-semibold tracking-wide text-gold-sheen">ENERGY AACHARYAA SHILPA</p>
-            <p className="text-xs text-ink-muted">Vastu & Vedic Astrology Consultant</p>
+          <div className="founder-caption absolute -bottom-4 left-1/2 z-20 w-[80%] -translate-x-1/2 rounded-xl border px-5 py-4 text-center shadow-lg">
+            <p className="font-serif text-lg text-primary">Energy Aacharyaa Shilpa</p>
+            <p className="text-xs text-muted-foreground">Vastu &amp; Vedic Astrology Consultant</p>
           </div>
         </div>
 
-        <div className="flex flex-col gap-7">
-          <span className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+        <div className="flex flex-col gap-6">
+          <span className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold-deep">
             <span className="h-px w-8 bg-gold" aria-hidden="true" />
             About the Founder
           </span>
-          <h2 className="text-3xl font-bold leading-tight tracking-tight text-balance md:text-5xl">
-            Led by <span className="text-gold-sheen">Energy Aacharyaa Shilpa</span>
+          <h2 className="font-serif text-3xl font-medium leading-tight tracking-tight text-balance text-primary md:text-4xl">
+            Guided by a lifetime of Vastu &amp; Jyotish practice
           </h2>
+          <div className="founder-divider" aria-hidden="true">◆ ◇ ◆</div>
           <p className="text-lg leading-relaxed text-ink-foreground/90 text-pretty">
             A master Vastu consultant and Vedic astrologer who has worked with CEOs, real-estate developers and
             enterprise owners to align their business outcomes with the spaces they operate from.
@@ -56,7 +56,7 @@ export function Founder() {
             applying precise colour therapy, copper and brass alignments and planetary metal remedies.
           </p>
 
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="founder-credentials grid gap-3 sm:grid-cols-2">
             {credentials.map(({ icon: Icon, label }) => (
               <li key={label} className="flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm font-medium text-foreground">
                 <Icon className="size-4 shrink-0 text-gold-deep" aria-hidden="true" />
@@ -65,7 +65,7 @@ export function Founder() {
             ))}
           </ul>
 
-          <div className="rounded-xl border border-gold/30 bg-gold/5 p-6">
+          <div className="founder-expertise rounded-xl border border-gold/30 bg-gold/5 p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Core Expertise</p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {expertise.map((e) => (
